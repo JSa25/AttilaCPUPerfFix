@@ -231,6 +231,10 @@ Compatibility and notes
 
 Changelog
 ---------
+Version 7.7.1:
+-Fixed a crash at start for some players.
+-Small fixes.
+
 Version 7.7:
 -Rebuilt from scratch.
 -Works with the newest 64-bit Attila.

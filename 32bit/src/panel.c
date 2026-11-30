@@ -23,10 +23,8 @@
 // of it, the pop-up on the version's first start the first WN_POPUP lines.
 #define WN_POPUP 3
 static const wchar_t *const WHATS_NEW[] = {
-    L"Rebuilt from scratch.",
-    L"Closed menus keep their pictures without crowding out new ones.",
-    L"The F8 panel holds no memory while it is closed.",
-    L"Culling keeps working for units more than 250 m away.",
+    L"Fixed a crash at start for some players.",
+    L"Small fixes.",
 };
 #define WN_N (int)(sizeof WHATS_NEW / sizeof WHATS_NEW[0])
 
@@ -682,7 +680,8 @@ static void frame(ID3D11RenderTargetView *target, unsigned w, unsigned h) {
             text(L"by JGdaCaesar", MENU, C_WHITE, 0, lh / 2, lw - (int)(2 * U), lh, DT_RIGHT);
             outlined(230), T->dirty = 0;   // a little under white, as the game's text
         }
-        q[n++] = (struct quad){T->srv, (int)BW - lw - (int)(10 * U), (int)(46 * U) + (counter && S.fps_corner == 2 ? ch + (int)(2 * U) : 0), lw, lh};
+        // 70: 46 cleared the game's two version lines (4K, 2026-11-22); one line more (24) for a mod's line under them (1212, 2026-11-30)
+        q[n++] = (struct quad){T->srv, (int)BW - lw - (int)(10 * U), (int)(70 * U) + (counter && S.fps_corner == 2 ? ch + (int)(2 * U) : 0), lw, lh};
     }
     int lines = t_kind == 2 ? 1 : t_kind == 4 ? (WN_N < WN_POPUP ? WN_N : WN_POPUP) : 0;
     if (ok && t_show && (ok = picture(POPUP, (int)(760 * U), (int)((10 + 26 + lines * 21 + 24 + 8) * U)))) {   // top middle

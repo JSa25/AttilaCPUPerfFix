@@ -41,7 +41,11 @@ ID3D11Device *gfx_device(void) {
 }
 ID3D11DeviceContext *gfx_context(void) {
     uint8_t *r = gfx_renderer();
-    return r ? *(ID3D11DeviceContext **)(r + 0x1A4 + 8) : NULL;
+    if (!r) return NULL;
+    ID3D11DeviceContext *c = *(ID3D11DeviceContext **)(r + 0x1A4 + 8);
+    // still empty when the game makes its swap chain, where the add-on starts (7.7 crashed there): D3D's own, the same object
+    if (!c) ID3D11Device_GetImmediateContext(*(ID3D11Device **)(r + 0x10C), &c), ID3D11DeviceContext_Release(c);
+    return c;
 }
 IDXGISwapChain *gfx_swapchain(void) {
     uint8_t *r = gfx_renderer();
