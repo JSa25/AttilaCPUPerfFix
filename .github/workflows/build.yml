@@ -1,6 +1,6 @@
-# Builds 32bit/dinput8.dll from this repository on GitHub's own machine, so nobody has to trust a build
-# made on the author's PC. The build is reproducible: the SHA-256 printed in the run summary matches
-# the DLL on Nexus for the same version. The 64-bit plugin of the same release is built by build64.yml.
+# Builds 32bit/dinput8.dll from this repository on GitHub's own machine, so nobody has to trust a build made on the
+# author's PC. The build is reproducible: it must come out byte for byte the released DLL (32bit/dinput8.dll.sha256),
+# or the run fails. The 64-bit plugin of the same release is built by build64.yml.
 name: Build
 
 on:
@@ -39,16 +39,17 @@ jobs:
           Add-Content $env:GITHUB_PATH "$env:RUNNER_TEMP\llvm\llvm-mingw-20261006-ucrt-x86_64\bin"
 
       - name: Build
-        shell: cmd
-        working-directory: 32bit
-        run: build.bat
+        shell: bash
+        run: sh 32bit/build.sh
 
-      - name: SHA-256
+      - name: SHA-256, the same as the released DLL
         shell: pwsh
         run: |
           $h = (Get-FileHash 32bit\build\dinput8.dll -Algorithm SHA256).Hash.ToLower()
+          $want = (Get-Content 32bit\dinput8.dll.sha256 -Raw).Trim().Split()[0].ToLower()
           "SHA-256 of dinput8.dll: $h"
           "### dinput8.dll`nSHA-256: ``$h``" | Out-File $env:GITHUB_STEP_SUMMARY -Append
+          if ($h -ne $want) { throw "the build ($h) is not the released DLL ($want)" }
 
       - uses: actions/upload-artifact@v4
         with:

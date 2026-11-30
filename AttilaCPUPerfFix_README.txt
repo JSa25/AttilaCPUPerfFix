@@ -231,6 +231,14 @@ Compatibility and notes
 
 Changelog
 ---------
+Version 7.7:
+-Rebuilt from scratch.
+-Works with the newest 64-bit Attila.
+-64-bit: faster loading and menus with many mods.
+-Closed menus keep their pictures without crowding out new ones.
+-32-bit: the F8 panel holds no memory while it is closed.
+-32-bit: culling keeps working for units more than 250 m away.
+
 Version 7.6.1:
 -Total War Mod Manager: if it closes by itself twice in a row, the next start
  asks whether to go back to CA's launcher.

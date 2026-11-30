@@ -11,8 +11,8 @@ and import with Workshop links, a list code for multiplayer, and CA's launcher o
   `--uninstall`, used by the engine fix's `install.bat` / `uninstall.bat`).
 - `picker_*.inc`: the window (drawing, lists, packs, input, background work, test hooks).
 - `launcher.rc`, `launcher.manifest`, `launcher.ico` (a gold T, drawn for this program).
-- The engine fix side is `32bit/launcher_hook.c`: it puts the Mod Manager back after Steam's "Verify files" and reads
-  `[mod] launcher=` in `heapfix.ini` (1 = Total War Mod Manager, 2 = CA's launcher).
+- The engine fix side is `launcher_check` in `32bit/src/update.c`: it puts the Mod Manager back after Steam's "Verify
+  files" and reads `[mod] launcher=` in `heapfix.ini` (1 = Total War Mod Manager, 2 = CA's launcher).
 
 ## Building
 With [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) 20261006 (UCRT, x86_64 host) on `PATH`, in this folder:
@@ -22,10 +22,10 @@ With [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) 20261006 (UCRT, x86_64
 ```
 
 The exe lands in `build/TotalWarModManager.exe`, with `build/TotalWarModManager_syms.exe` beside it: the same build with
-debug info (the exe is that file without it). The build is reproducible: `TotalWarModManager.exe.sha256` is the 1.01
-release's exe (engine fix 7.6.1), built with this repository's `shared/version.h` (the number there only sets a marker
-string inside the exe; the update check reads the installed DLL's own version). The 7.6 release's exe (1.00) was built
-against version 7.5's `version.h` (`VERSION_DIR=/path/to/folder_with_750_version.h ./build.sh`).
+debug info (the exe is that file without it). `TotalWarModManager.exe.sha256` is the 1.01 release's exe (engine fix
+7.6.1, unchanged in 7.7). It was built from `engine/update.c` and `engine/version.h`, the 7.6 engine fix's (the number
+there only sets a marker string inside the exe; the update check reads the installed DLL's own version). The
+exe keeps a few bytes that depend on the folder it is built in, so a build elsewhere differs from it there.
 
 ## Crash log (1.01)
 A crash writes one `CRASH` line into `TotalWarModManager\launcher.log` in the game folder (`crashlog.inc`): the

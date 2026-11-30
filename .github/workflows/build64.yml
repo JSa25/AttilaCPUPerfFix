@@ -1,9 +1,7 @@
-# Builds 64bit/perffix64_plugin.dll on GitHub's own machine: the same engine fix as a plugin for Sol Invictus's
+# Builds 64bit/build/dll/perffix64.dll on GitHub's own machine: the same engine fix as a plugin for Sol Invictus's
 # 64-bit Attila. One release, one version number (shared/version.h); the 32-bit dinput8.dll is built by build.yml.
-#
-# Unlike the 32-bit DLL this one is not byte-reproducible - the linker writes a timestamp - so there is no SHA gate
-# here. What the run proves is that the published sources build the plugin from nothing but this repository: no
-# SDL2.dll, no checkout of the loader, no generated file carried along.
+# Reproducible too (a fixed link timestamp): it must come out byte for byte the released plugin
+# (64bit/perffix64.dll.sha256), or the run fails.
 name: Build (64-bit plugin)
 
 on:
@@ -45,22 +43,24 @@ jobs:
 
       - name: Build the plugin
         shell: bash
-        run: MI="$PWD/mimalloc" bash 64bit/build.sh
+        run: MI="$PWD/mimalloc" sh 64bit/build.sh
 
-      - name: SHA-256
+      - name: SHA-256, the same as the released plugin
         shell: pwsh
         run: |
-          $h = (Get-FileHash 64bit\out\perffix64_plugin.dll -Algorithm SHA256).Hash.ToLower()
-          "SHA-256 of perffix64_plugin.dll: $h"
-          "### perffix64_plugin.dll`nSHA-256: ``$h``" | Out-File $env:GITHUB_STEP_SUMMARY -Append
+          $h = (Get-FileHash 64bit\build\dll\perffix64.dll -Algorithm SHA256).Hash.ToLower()
+          $want = (Get-Content 64bit\perffix64.dll.sha256 -Raw).Trim().Split()[0].ToLower()
+          "SHA-256 of perffix64.dll: $h"
+          "### perffix64.dll`nSHA-256: ``$h``" | Out-File $env:GITHUB_STEP_SUMMARY -Append
+          if ($h -ne $want) { throw "the build ($h) is not the released plugin ($want)" }
 
       - uses: actions/upload-artifact@v4
         with:
           name: perffix64
-          path: 64bit/out/perffix64_plugin.dll
+          path: 64bit/build/dll/perffix64.dll
 
       - name: Attest build provenance
         if: github.event_name != 'pull_request'
         uses: actions/attest@v4
         with:
-          subject-path: 64bit/out/perffix64_plugin.dll
+          subject-path: 64bit/build/dll/perffix64.dll

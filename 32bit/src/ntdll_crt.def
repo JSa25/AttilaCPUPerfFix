@@ -1,0 +1,38 @@
+; The C functions this DLL uses, taken from Windows' own ntdll.dll (every Windows version the game runs on exports
+; them), so the DLL needs no C runtime DLL (the Universal CRT is not on every Windows 7 / 8 PC without an update).
+; build.sh makes an import library of this file with llvm-dlltool. Only what the code calls is listed.
+LIBRARY ntdll.dll
+EXPORTS
+_snprintf
+_snwprintf
+_stricmp
+_vsnprintf
+_vsnwprintf
+_wcsicmp
+_wcsnicmp
+_wtoi
+atoi
+memchr
+memcmp
+memcpy
+memmove
+memset
+qsort
+strchr
+strcmp
+strcspn
+strlen
+strncmp
+strncpy
+strrchr
+strspn
+strstr
+wcscat
+wcscmp
+wcscpy
+wcslen
+wcsncmp
+wcsncpy
+wcsrchr
+wcsstr
+wcstoul

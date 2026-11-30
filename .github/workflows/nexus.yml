@@ -38,9 +38,8 @@ jobs:
           Add-Content $env:GITHUB_PATH "$env:RUNNER_TEMP\llvm\llvm-mingw-20261006-ucrt-x86_64\bin"
 
       - name: Build
-        shell: cmd
-        working-directory: 32bit
-        run: build.bat
+        shell: bash
+        run: sh 32bit/build.sh
 
       - name: Check against the released DLL, read the version, zip
         id: pkg
