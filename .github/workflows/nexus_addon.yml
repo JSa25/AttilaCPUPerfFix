@@ -48,7 +48,7 @@ jobs:
           filename: UpscalingFramegenAttila_beta.zip
           version: ${{ inputs.version }}
           display_name: Upscaling and Framegen for Attila
-          description: "dinput8.dll (the Attila Engine Performance Fix, needed) + the FrameBridge folder + README. Close the game, copy dinput8.dll and FrameBridge into the game folder (the folder with Attila.exe). SHA-256 of the zip: ${{ inputs.sha256 }}"
+          description: "dinput8.dll (the engine fix, needed) + FrameBridge + README. Close the game, copy dinput8.dll and FrameBridge next to Attila.exe. SHA-256 of the zip: ${{ inputs.sha256 }}"   # Nexus refuses more than 255 characters
           changelog: ${{ inputs.changelog }}
           archive_existing_version: true
           update_mod_version: true
